@@ -1,4 +1,5 @@
-import { Link, Form } from "react-router-dom";
+import { useState } from "react";
+import { Link, useSubmit } from "react-router";
 import type { User } from "@/types";
 import { Button } from "../ui/button";
 import {
@@ -15,24 +16,34 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Icons } from "../Icons";
 
 interface UserProps {
-  user: User;
+  user?: User | null;
 }
 
 function AuthDropdown({ user }: UserProps) {
+  const [open, setOpen] = useState(false);
+  const submit = useSubmit();
+
   if (!user) {
     return (
       <Button asChild variant="outline">
-        <Link to="/signin">
+        <Link to="/login">
           Sign In
-          <span className="sr-only">Signs In</span>
+          <span className="sr-only">Sign In</span>
         </Link>
       </Button>
     );
   }
-  const initialName = `${user.firstName.charAt(0) ?? ""}${user.lastName.charAt(0) ?? ""}`;
+
+  const initialName = `${user.firstName?.charAt(0) ?? ""}${user.lastName?.charAt(0) ?? ""}`;
+
+  const handleLogout = (e: Event) => {
+    e.preventDefault();
+    setOpen(false);
+    submit(null, { method: "post", action: "/logout" });
+  };
 
   return (
-    <DropdownMenu>
+    <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger asChild>
         <Button variant="secondary" className="size-8 rounded-full">
           <Avatar className="size-8 rounded-full">
@@ -54,18 +65,16 @@ function AuthDropdown({ user }: UserProps) {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          {/* Note: Added 'w-full flex items-center' to the Link so it spreads properly with the shortcut */}
-          <DropdownMenuItem asChild>
-            <Link to="#" className="flex w-full items-center">
+          <DropdownMenuItem asChild onClick={() => setOpen(false)}>
+            <Link to="/" className="flex w-full items-center">
               <Icons.dashboard className="mr-2 size-4" aria-hidden="true" />
               <span>Dashboard</span>
               <DropdownMenuShortcut>⇧⌘D</DropdownMenuShortcut>
             </Link>
           </DropdownMenuItem>
 
-          {/* Fixed missing asChild on Settings dropdown item */}
-          <DropdownMenuItem asChild>
-            <Link to="#" className="flex w-full items-center">
+          <DropdownMenuItem asChild onClick={() => setOpen(false)}>
+            <Link to="/" className="flex w-full items-center">
               <Icons.dashboard className="mr-2 size-4" aria-hidden="true" />
               <span>Settings</span>
               <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
@@ -74,12 +83,8 @@ function AuthDropdown({ user }: UserProps) {
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
 
-        <DropdownMenuItem asChild>
-          <Form method="POST" action="/logout" className="w-full">
-            <button type="submit" className="w-full">
-              Logout
-            </button>
-          </Form>
+        <DropdownMenuItem onSelect={handleLogout} className="cursor-pointer">
+          Logout
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

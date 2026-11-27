@@ -8,19 +8,25 @@ import { posts } from "@/data/posts";
 import BlogCard from "@/components/blogs/BlogCard";
 import ProductCard from "@/components/products/ProductCard";
 
-const samplePosts = posts.slice(0, 3);
+const formattedPosts = posts.map((post) => ({
+  ...post,
+  author:
+    typeof post.author === "string" ? { fullName: post.author } : post.author,
+}));
+
+const samplePosts = formattedPosts.slice(0, 3);
 const sampleProducts = products.slice(0, 4);
 
-function Home() {
-  const Title = ({
-    title,
-    href,
-    sideText,
-  }: {
-    title: string;
-    href: string;
-    sideText: string;
-  }) => (
+function SectionTitle({
+  title,
+  href,
+  sideText,
+}: {
+  title: string;
+  href: string;
+  sideText: string;
+}) {
+  return (
     <div className="mt-28 mb-10 flex flex-col px-4 md:flex-row md:justify-between md:px-0 lg:flex-row lg:justify-between">
       <h2 className="mb-4 text-2xl font-bold md:mb-0">{title}</h2>
       <Link to={href} className="text-muted-foreground font-semibold">
@@ -28,6 +34,9 @@ function Home() {
       </Link>
     </div>
   );
+}
+
+function Home() {
   return (
     <div className="container mx-auto">
       <div className="flex flex-col lg:flex-row lg:justify-between">
@@ -67,7 +76,7 @@ function Home() {
       </div>
 
       <CarouselCard products={products} />
-      <Title
+      <SectionTitle
         title="Featured Products"
         href="/products"
         sideText="View All Products"
@@ -78,7 +87,11 @@ function Home() {
         ))}
       </div>
 
-      <Title title="Recent Blog" href="/blogs" sideText="View All Posts" />
+      <SectionTitle
+        title="Recent Blog"
+        href="/blogs"
+        sideText="View All Posts"
+      />
       <BlogCard posts={samplePosts} />
     </div>
   );

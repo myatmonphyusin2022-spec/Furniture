@@ -43,6 +43,15 @@ export default function LoginForm() {
     },
   });
 
+  const phoneRegister = form.register("phone");
+  const passwordRegister = form.register("password");
+
+  function handleFieldChange() {
+    if (actionData?.error) {
+      form.clearErrors();
+    }
+  }
+
   function onSubmit(values: z.infer<typeof FormSchema>) {
     submit(values, { method: "post", action: "/login" });
   }
@@ -68,9 +77,13 @@ export default function LoginForm() {
             </label>
             <Input
               type="tel"
-              placeholder="0977**********"
+              placeholder="09************"
               inputMode="numeric"
-              {...form.register("phone")}
+              {...phoneRegister}
+              onChange={(e) => {
+                phoneRegister.onChange(e);
+                handleFieldChange();
+              }}
             />
             {form.formState.errors.phone && (
               <p className="text-xs text-red-500">
@@ -92,7 +105,14 @@ export default function LoginForm() {
                 Forgot your password?
               </Link>
             </div>
-            <PasswordInput inputMode="numeric" {...form.register("password")} />
+            <PasswordInput
+              inputMode="numeric"
+              {...passwordRegister}
+              onChange={(e) => {
+                passwordRegister.onChange(e);
+                handleFieldChange();
+              }}
+            />
             {form.formState.errors.password && (
               <p className="text-xs text-red-500">
                 {form.formState.errors.password.message}
@@ -101,14 +121,14 @@ export default function LoginForm() {
           </div>
 
           {actionData?.error && (
-            <p className="text-xs text-red-400">{actionData.error}</p>
+            <p className="text-xs text-red-500">{actionData.error}</p>
           )}
 
           <div className="grid gap-4">
             <Button
               type="submit"
               className="mt-2 w-full"
-              disabled={navigation.state === "submitting"}
+              disabled={isSubmitting}
             >
               {isSubmitting ? "Submitting..." : "Sign In"}
             </Button>

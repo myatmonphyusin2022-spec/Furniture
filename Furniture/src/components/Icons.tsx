@@ -24,14 +24,32 @@ export const Icons = {
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
       viewBox="0 0 24 24"
-      strokeWidth={1.5}
+      strokeWidth={1.75}
       stroke="currentColor"
       {...props}
     >
+      {/* Roof line */}
       <path
         strokeLinecap="round"
         strokeLinejoin="round"
-        d="M2.25 12l8.954-8.955a1.125 1.125 0 011.592 0L21.75 12M4.5 9.75V19.5A1.5 1.5 0 006 21h12a1.5 1.5 0 001.5-1.5V9.75"
+        d="M4.5 9.5L12 4.5l7.5 5"
+      />
+      {/* Modern armchair frame & cushion */}
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M6.5 12.5h11a1.5 1.5 0 011.5 1.5v3.5H5V14a1.5 1.5 0 011.5-1.5z"
+      />
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M7.5 12.5V10.5a1.5 1.5 0 011.5-1.5h6a1.5 1.5 0 011.5 1.5v2"
+      />
+      {/* Legs */}
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M7 17.5v2M17 17.5v2"
       />
     </svg>
   ),

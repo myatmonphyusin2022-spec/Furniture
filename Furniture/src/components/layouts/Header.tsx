@@ -5,6 +5,7 @@ import { ModeToggle } from "../mode-toggle";
 
 import { User } from "@/data/user";
 import AuthDropdown from "./AuthDropdown";
+
 function Header() {
   return (
     <header className="bg-background fixed top-0 z-50 w-full border-b">

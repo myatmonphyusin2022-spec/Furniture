@@ -1,5 +1,11 @@
 import BlogPostList from "@/components/blogs/BlogPostList";
-import { posts } from "../../data/posts";
+import { posts } from "@/data/posts";
+
+const formattedPosts = posts.map((post) => ({
+  ...post,
+  author:
+    typeof post.author === "string" ? { fullName: post.author } : post.author,
+}));
 
 function Blog() {
   return (
@@ -8,7 +14,7 @@ function Blog() {
         Latest Blog Posts
       </h1>
 
-      <BlogPostList posts={posts} />
+      <BlogPostList posts={formattedPosts} />
     </div>
   );
 }

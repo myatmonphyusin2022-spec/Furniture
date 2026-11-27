@@ -1,6 +1,6 @@
-import api, { authApi } from "@/api";
-import { redirect, ActionFunctionArgs } from "react-router";
+import { redirect, type ActionFunctionArgs } from "react-router";
 import { AxiosError } from "axios";
+import { authApi } from "@/api";
 
 export const loginAction = async ({ request }: ActionFunctionArgs) => {
   const formData = await request.formData();
@@ -19,7 +19,10 @@ export const loginAction = async ({ request }: ActionFunctionArgs) => {
       };
     }
 
-    const redirectTo = new URL(request.url).searchParams.get("redirect") || "/";
+    const rawRedirect = new URL(request.url).searchParams.get("redirect");
+    const redirectTo =
+      rawRedirect && rawRedirect.startsWith("/") ? rawRedirect : "/";
+
     return redirect(redirectTo);
   } catch (error) {
     if (error instanceof AxiosError) {
@@ -39,11 +42,14 @@ export const loginAction = async ({ request }: ActionFunctionArgs) => {
     throw error;
   }
 };
+
 export const logoutAction = async () => {
   try {
-    await authApi.post("/logout");
+    await authApi.post("/auth/logout");
   } catch (error) {
-    console.error("logout failed", error);
+    if (error instanceof AxiosError && error.response?.status !== 401) {
+      console.error("logout failed", error);
+    }
   }
 
   return redirect("/login");

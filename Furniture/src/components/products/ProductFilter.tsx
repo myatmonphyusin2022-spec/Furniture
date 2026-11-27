@@ -38,7 +38,7 @@ export default function ProductFilter({ filterList }: ProductFilterProps) {
   };
 
   return (
-    <div className="w-[220px] rounded-lg border bg-white p-4">
+    <div className="w-55 rounded-lg border bg-white p-4">
       {/* Furniture Made By */}
       <div className="mb-6">
         <h3 className="mb-3 text-sm font-semibold">Furniture Made By</h3>

@@ -1,4 +1,5 @@
-import { createBrowserRouter, redirect } from "react-router-dom";
+/* eslint-disable react-refresh/only-export-components */
+import { createBrowserRouter } from "react-router";
 import { lazy, Suspense } from "react";
 
 import HomePage from "./pages/Home";
@@ -10,9 +11,12 @@ import ProductPage from "./pages/products/Product";
 import ProductDetailPage from "./pages/products/ProductDetail";
 import ProductRootLayout from "./pages/products/ProductRootLayout";
 import LoginPage from "./pages/auth/Login";
-import RegisterPage from "./pages/auth/Register";
-import { homeloader } from "./router/loader";
+import { homeloader, loginLoader } from "./router/loader";
 import { loginAction, logoutAction } from "./router/action";
+import AuthRootLayout from "./pages/auth/AuthRootLayout";
+import SignUpPage from "./pages/auth/SignUp";
+import OtpPage from "@/pages/auth/Otp";
+import ConfirmPasswordPage from "./pages/auth/ConfirmPassword";
 
 // LAZY IMPORTS
 const BlogPage = lazy(() => import("@/pages/blogs/Blog"));
@@ -27,6 +31,7 @@ export const router = createBrowserRouter([
     path: "/",
     Component: RootLayout,
     errorElement: <Error />,
+    HydrateFallback: SuspenseFallback,
     children: [
       {
         index: true,
@@ -78,15 +83,32 @@ export const router = createBrowserRouter([
   {
     path: "/login",
     Component: LoginPage,
+    loader: loginLoader,
     action: loginAction,
+    errorElement: <Error />,
+  },
+  {
+    path: "/sign-in",
+    Component: LoginPage,
+    loader: loginLoader,
+    action: loginAction,
+    errorElement: <Error />,
   },
   {
     path: "/register",
-    Component: RegisterPage,
+    Component: AuthRootLayout,
+    children: [
+      { index: true, element: <SignUpPage /> },
+      { path: "otp", element: <OtpPage /> },
+       { path: "confirm-password", element: <ConfirmPasswordPage /> },
+    ],
+    errorElement: <Error />,
   },
   {
     path: "/logout",
+    Component: LoginPage,
+    loader: logoutAction,
     action: logoutAction,
-    loader: () => redirect("/login"),
+    errorElement: <Error />,
   },
 ]);
