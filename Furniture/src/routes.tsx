@@ -11,8 +11,19 @@ import ProductPage from "./pages/products/Product";
 import ProductDetailPage from "./pages/products/ProductDetail";
 import ProductRootLayout from "./pages/products/ProductRootLayout";
 import LoginPage from "./pages/auth/Login";
-import { homeloader, loginLoader } from "./router/loader";
-import { loginAction, logoutAction } from "./router/action";
+import {
+  confirmLoader,
+  homeloader,
+  loginLoader,
+  otpLoader,
+} from "./router/loader";
+import {
+  confirmAction,
+  loginAction,
+  logoutAction,
+  otpAction,
+  registerAction,
+} from "./router/action";
 import AuthRootLayout from "./pages/auth/AuthRootLayout";
 import SignUpPage from "./pages/auth/SignUp";
 import OtpPage from "@/pages/auth/Otp";
@@ -85,6 +96,7 @@ export const router = createBrowserRouter([
     Component: LoginPage,
     loader: loginLoader,
     action: loginAction,
+    HydrateFallback: SuspenseFallback,
     errorElement: <Error />,
   },
   {
@@ -92,23 +104,41 @@ export const router = createBrowserRouter([
     Component: LoginPage,
     loader: loginLoader,
     action: loginAction,
+    HydrateFallback: SuspenseFallback,
     errorElement: <Error />,
   },
   {
     path: "/register",
     Component: AuthRootLayout,
-    children: [
-      { index: true, element: <SignUpPage /> },
-      { path: "otp", element: <OtpPage /> },
-       { path: "confirm-password", element: <ConfirmPasswordPage /> },
-    ],
+    loader: loginLoader,
+    HydrateFallback: SuspenseFallback,
+    action: registerAction,
     errorElement: <Error />,
+    children: [
+      {
+        index: true,
+        Component: SignUpPage,
+      },
+      {
+        path: "otp",
+        Component: OtpPage,
+        loader: otpLoader,
+        action: otpAction,
+      },
+      {
+        path: "confirm-password",
+        Component: ConfirmPasswordPage,
+        loader: confirmLoader,
+        action: confirmAction,
+      },
+    ],
   },
   {
     path: "/logout",
     Component: LoginPage,
     loader: logoutAction,
     action: logoutAction,
+    HydrateFallback: SuspenseFallback,
     errorElement: <Error />,
   },
 ]);

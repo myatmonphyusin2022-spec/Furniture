@@ -17,10 +17,10 @@ export type Image = {
 };
 
 export type Product = {
-  id: string;
+  id: number;
   name: string;
   description: string;
-  images: string[];
+  images: Image[];
   categoryId: string;
   price: number;
   discount: number;
@@ -43,7 +43,7 @@ export type Post = {
   image: string;
   body: string;
   updatedAt: string;
-  tags:string[];
+  tags: string[];
 };
 
 export type Category = {
@@ -74,7 +74,3 @@ export type Cart = {
   // category: string;
   // subcategory: string;
 };
-export type Category = {
-  id: string;
-  label: string;
-}

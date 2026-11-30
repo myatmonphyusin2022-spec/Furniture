@@ -33,7 +33,7 @@ export function SignUpForm({
   });
 
   function onSubmit(values: z.infer<typeof FormSchema>) {
-    submit(values, { method: "post", action: "." });
+    submit(values, { method: "post", action: "/register" });
   }
 
   return (

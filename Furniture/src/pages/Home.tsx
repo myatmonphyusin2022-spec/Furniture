@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLoaderData } from "react-router-dom";
 import Couch from "@/data/images/couch.png";
 import { Button } from "@/components/ui/button";
 
@@ -7,6 +7,12 @@ import { products } from "@/data/products";
 import { posts } from "@/data/posts";
 import BlogCard from "@/components/blogs/BlogCard";
 import ProductCard from "@/components/products/ProductCard";
+import type { Product } from "@/types";
+
+type HomeLoaderData = {
+  productsData?: { products?: Product[] } | null;
+  postData?: unknown;
+};
 
 const formattedPosts = posts.map((post) => ({
   ...post,
@@ -15,7 +21,15 @@ const formattedPosts = posts.map((post) => ({
 }));
 
 const samplePosts = formattedPosts.slice(0, 3);
-const sampleProducts = products.slice(0, 4);
+const sampleProducts = products.slice(0, 4).map((product, index) => ({
+  ...product,
+  id: Number(product.id) || index + 1,
+  images: Array.isArray(product.images)
+    ? product.images.map((img, imgIndex) =>
+        typeof img === "string" ? { id: imgIndex + 1, path: img } : img,
+      )
+    : [],
+}));
 
 function SectionTitle({
   title,
@@ -37,6 +51,7 @@ function SectionTitle({
 }
 
 function Home() {
+  const { productsData } = (useLoaderData() as HomeLoaderData) ?? {};
   return (
     <div className="container mx-auto">
       <div className="flex flex-col lg:flex-row lg:justify-between">
@@ -75,7 +90,7 @@ function Home() {
         <img src={Couch} alt="Couch" className="w-full lg:w-3/5" />
       </div>
 
-      <CarouselCard products={products} />
+      <CarouselCard products={productsData?.products ?? []} />
       <SectionTitle
         title="Featured Products"
         href="/products"
